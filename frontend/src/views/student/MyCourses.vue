@@ -5,6 +5,7 @@
       <el-table-column prop="code" label="课程代码" />
       <el-table-column prop="name" label="课程名称" />
       <el-table-column prop="credit" label="学分" />
+      <el-table-column prop="course_type" label="课程类型" />
       <el-table-column prop="teacher_name" label="授课教师" />
       <el-table-column prop="schedule_day" label="星期" />
       <el-table-column prop="schedule_time" label="时间" />

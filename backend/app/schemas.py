@@ -36,6 +36,7 @@ class CourseBase(BaseModel):
     credit: Decimal = 2.0
     capacity: int = 50
     teacher_id: int
+    course_type: Optional[str] = None
     schedule_day: Optional[str] = None
     schedule_time: Optional[str] = None
     location: Optional[str] = None
@@ -64,6 +65,7 @@ class MyCourseOut(BaseModel):
     code: str
     name: str
     credit: Decimal
+    course_type: Optional[str] = None
     teacher_name: str
     schedule_day: str
     schedule_time: str

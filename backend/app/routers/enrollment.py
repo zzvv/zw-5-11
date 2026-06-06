@@ -79,6 +79,7 @@ def my_courses(current_user: models.User = Depends(get_current_user), db: Sessio
                 code=c.code,
                 name=c.name,
                 credit=c.credit,
+                course_type=c.course_type,
                 teacher_name=c.teacher.real_name if c.teacher else "",
                 schedule_day=c.schedule_day or "",
                 schedule_time=c.schedule_time or "",

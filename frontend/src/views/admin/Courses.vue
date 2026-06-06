@@ -10,6 +10,7 @@
       <el-table-column prop="capacity" label="容量" />
       <el-table-column prop="enrolled" label="已选" />
       <el-table-column prop="teacher_name" label="授课教师" />
+      <el-table-column prop="course_type" label="课程类型" />
       <el-table-column prop="schedule_day" label="星期" />
       <el-table-column prop="schedule_time" label="时间" />
       <el-table-column prop="status" label="状态">
@@ -34,6 +35,14 @@
         <el-form-item label="教师">
           <el-select v-model="form.teacher_id">
             <el-option v-for="t in teachers" :key="t.id" :label="t.real_name" :value="t.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="课程类型">
+          <el-select v-model="form.course_type" placeholder="请选择课程类型" clearable>
+            <el-option label="公共基础课" value="公共基础课" />
+            <el-option label="专业课" value="专业课" />
+            <el-option label="选修课" value="选修课" />
+            <el-option label="实践课" value="实践课" />
           </el-select>
         </el-form-item>
         <el-form-item label="星期"><el-input v-model="form.schedule_day" placeholder="如：周一" /></el-form-item>

@@ -26,6 +26,7 @@ class Course(Base):
     capacity = Column(Integer, default=50)
     enrolled = Column(Integer, default=0)
     teacher_id = Column(Integer, ForeignKey("users.id"))
+    course_type = Column(String(50))
     schedule_day = Column(String(20))
     schedule_time = Column(String(50))
     location = Column(String(100))

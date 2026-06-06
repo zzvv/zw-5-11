@@ -13,6 +13,7 @@ def list_courses(
     keyword: Optional[str] = None,
     teacher_name: Optional[str] = None,
     schedule_day: Optional[str] = None,
+    schedule_time: Optional[str] = None,
     course_type: Optional[str] = None,
     db: Session = Depends(get_db),
     current_user: models.User = Depends(get_current_user),
@@ -28,6 +29,8 @@ def list_courses(
         q = q.join(models.User, models.Course.teacher_id == models.User.id).filter(models.User.real_name.like(like))
     if schedule_day:
         q = q.filter(models.Course.schedule_day == schedule_day)
+    if schedule_time:
+        q = q.filter(models.Course.schedule_time == schedule_time)
     if course_type:
         q = q.filter(models.Course.course_type == course_type)
     courses = q.order_by(models.Course.code).all()

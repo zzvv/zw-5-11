@@ -10,8 +10,8 @@
           <el-option v-for="t in teachers" :key="t.id" :label="t.real_name" :value="t.real_name" />
         </el-select>
       </el-form-item>
-      <el-form-item label="上课星期">
-        <el-select v-model="filters.schedule_day" placeholder="选择星期" clearable @change="loadData" @clear="loadData">
+      <el-form-item label="上课时间">
+        <el-select v-model="filters.schedule_day" placeholder="选择星期" clearable @change="loadData" @clear="loadData" style="width: 110px">
           <el-option label="周一" value="周一" />
           <el-option label="周二" value="周二" />
           <el-option label="周三" value="周三" />
@@ -19,6 +19,9 @@
           <el-option label="周五" value="周五" />
           <el-option label="周六" value="周六" />
           <el-option label="周日" value="周日" />
+        </el-select>
+        <el-select v-model="filters.schedule_time" placeholder="选择时间段" clearable @change="loadData" @clear="loadData" style="width: 150px; margin-left: 8px">
+          <el-option v-for="t in scheduleTimes" :key="t" :label="t" :value="t" />
         </el-select>
       </el-form-item>
       <el-form-item label="课程类型">
@@ -78,6 +81,7 @@ const filters = ref({
   keyword: '',
   teacher_name: '',
   schedule_day: '',
+  schedule_time: '',
   course_type: ''
 })
 
@@ -87,11 +91,18 @@ const courseTypes = computed(() => {
   return Array.from(set)
 })
 
+const scheduleTimes = computed(() => {
+  const set = new Set()
+  courses.value.forEach(c => { if (c.schedule_time) set.add(c.schedule_time) })
+  return Array.from(set)
+})
+
 const clearFilters = () => {
   filters.value = {
     keyword: '',
     teacher_name: '',
     schedule_day: '',
+    schedule_time: '',
     course_type: ''
   }
   loadData()
@@ -110,6 +121,7 @@ const loadData = async () => {
     if (filters.value.keyword) params.keyword = filters.value.keyword
     if (filters.value.teacher_name) params.teacher_name = filters.value.teacher_name
     if (filters.value.schedule_day) params.schedule_day = filters.value.schedule_day
+    if (filters.value.schedule_time) params.schedule_time = filters.value.schedule_time
     if (filters.value.course_type) params.course_type = filters.value.course_type
     courses.value = await request.get('/courses', { params })
   } finally {
